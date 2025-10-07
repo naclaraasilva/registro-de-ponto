@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Editar Ponto - {{ registro.funcionario.nome }}</h2>
+
+    <form method="post" class="p-3 border rounded bg-light">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="hora_entrada" class="form-label">Hora Entrada</label>
+            <input type="time" id="hora_entrada" name="hora_entrada" class="form-control" value="{{ registro.hora_entrada|default_if_none:'' }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="hora_saida" class="form-label">Hora Saída</label>
+            <input type="time" id="hora_saida" name="hora_saida" class="form-control" value="{{ registro.hora_saida|default_if_none:'' }}">
+        </div>
+
+        <button type="submit" class="btn btn-success">Salvar</button>        
+        <a href="{% url 'mostrar_ponto' %}?funcionario_id={{ registro.funcionario.id }}" class="btn btn-dark">Cancelar</a>
+
+    </form>
+</div>
+{% endblock %}

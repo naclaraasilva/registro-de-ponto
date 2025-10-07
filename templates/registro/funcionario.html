@@ -1,0 +1,17 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">   
+    <h2 class="mb-4">Cadastrar Funcionário</h2>
+    <form method="post" class="p-3 border rounded bg-light">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <a href="{% url 'listar_funcionarios' %}" class="btn btn-dark">
+            <i class="bi bi-search"></i>
+        </a>
+    </form> 
+    
+</div>
+{% endblock %}

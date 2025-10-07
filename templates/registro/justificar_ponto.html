@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Justificar Ponto{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Justificativas de Ponto </h2>
+    <form method="post" class="p-3 border rounded bg-light">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            {{ form.funcionario.label_tag }}
+            {{ form.funcionario }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form.motivo.label_tag }}
+            {{ form.motivo }}
+        </div>
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <a href="{% url 'registrar_ponto' %}" class="btn btn-dark">Cancelar</a>
+        <a href="{% url 'lista_justificativas'%}"class="btn btn-dark"><i class="bi bi-search"></i></a>
+        
+    </form>
+</div>
+{% endblock %}

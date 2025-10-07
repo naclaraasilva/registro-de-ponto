@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Funcionários Cadastrados</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Matrícula</th>
+                <th>Departamento</th>
+                <th>Cargo</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in funcionarios %}
+            <tr>
+                <td>{{ f.nome }}</td>
+                <td>{{ f.matricula }}</td>
+                <td>{% if f.departamento %}{{ f.departamento.nome }}{% else %}-{% endif %}</td>
+                <td>{% if f.cargo %}{{ f.cargo.nome }}{% else %}-{% endif %}</td>
+                <td>
+                    <a href="{% url 'editar_funcionario' f.id %}" class="btn btn-sm btn-dark">Editar</a>
+                    <form action="{% url 'excluir_funcionario' f.id %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Tem certeza que deseja excluir?');"><i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Nenhum funcionário cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'cadastrar_funcionario' %}" class="btn btn-dark">Voltar</a>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Funcionário do Mês{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Cadastrar Funcionário do Mês</h2>
+    <form method="post" class="p-3 border rounded bg-light">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <a href="{% url 'listar_mes' %}" class="btn btn-dark">Voltar</a>
+    </form>
+</div>
+{% endblock %}

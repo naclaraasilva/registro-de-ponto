@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="fw-bold text-dark mb-3">
+        <i class="bi bi-clock"></i> Bem-vindo ao Registro de Ponto!
+    </h1>
+    <p class="text-muted fs-5">
+        Um sistema criado para facilitar e tornar mais confiável o controle de jornada dos colaboradores.
+    </p>
+</div>
+
+<div class="container">
+    <div class="card-body">
+        <p class="fs-5 text-justify">
+            O <strong>Sistema de Registro de Ponto</strong> foi desenvolvido para simplificar o processo de marcação de horários de trabalho,
+            garantindo que os registros de entrada e saída dos funcionários sejam feitos de forma prática, rápida e segura.  
+            Inspirado nas dificuldades enfrentadas em aplicativos de ponto tradicionais — que muitas vezes apresentam erros ou travamentos —,
+            este sistema busca oferecer uma experiência mais fluida e eficiente.
+        </p>
+
+        <p class="fs-5 text-justify">
+            Na aba <strong>“Registrar Ponto”</strong>, o colaborador pode selecionar o seu nome e registrar o horário de 
+            <em>entrada</em> e <em>saída</em> do expediente. O sistema também permite visualizar os registros já realizados,
+            possibilitando o acompanhamento completo da rotina de trabalho.
+        </p>
+
+        <p class="fs-5 text-justify">
+            Caso o funcionário tenha enfrentado algum problema no dia — como atrasos, faltas justificadas ou consultas médicas —, 
+            ele pode acessar a aba <strong>“Justificativas”</strong> para explicar o motivo do ocorrido. Dessa forma, a empresa mantém 
+            um controle transparente e organizado das ocorrências.
+        </p>
+
+        <p class="fs-5 text-justify">
+            Já a aba <strong>“Cadastrar Funcionário”</strong> é destinada ao registro de novos colaboradores, mantendo o banco de dados
+            sempre atualizado. Além disso, o sistema conta com uma opção para listar todos os funcionários cadastrados,
+            o que facilita a gestão e o acompanhamento das informações internas da empresa.
+        </p>
+
+        <p class="fs-5 text-justify">
+            Na aba <strong>“Avisos”</strong>, os colaboradores podem acompanhar comunicados importantes da semana, 
+            como lembretes internos, feriados, eventos e outras informações relevantes para o ambiente de trabalho. 
+            Essa seção garante que todos estejam sempre atualizados sobre as atividades e comunicados da empresa.
+        </p>
+
+        <p class="fs-5 text-justify mb-4">
+            A aba <strong>“Funcionário do Mês”</strong> apresenta os colaboradores que se destacaram em cada setor, 
+            reconhecendo o empenho, comprometimento e dedicação de cada um. É um espaço de valorização e incentivo, 
+            criado para celebrar as conquistas e o bom desempenho da equipe.
+        </p>
+
+        <p class="fs-5 text-justify mb-4">
+            Por fim, a aba <strong>“Sobre”</strong> apresenta a motivação pessoal por trás deste projeto — uma iniciativa que buscou mudar uma dificuldade cotidiana em uma solução digital prática e eficiente.
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Justificativas{% endblock %}
+
+{% block content %}
+<h2>Lista de Justificativas</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Funcionário</th>
+            <th>Data</th>
+            <th>Motivo</th>
+            <th>Aprovado</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for j in justificativas %}
+        <tr>
+            <td>{{ j.funcionario.nome }}</td>
+            <td>{{ j.data }}</td>
+            <td>{{ j.motivo }}</td>
+            <td>{{ j.aprovado }}</td>
+            <td>
+                <a href="{% url 'editar_justificativa' j.id %}" class="btn btn-dark">Editar</a>
+                <a href="{% url 'excluir_justificativa' j.id %}" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja excluir ?');"><i class="bi bi-trash"></i></a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Nenhuma justificativa encontrada.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'justificar_ponto' %}" class="btn btn-dark">Voltar</a>
+{% endblock %}

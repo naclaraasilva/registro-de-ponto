@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+        <h3 class="text-center mb-4">Registro de Ponto</h3>
+
+        <form method="post" class="p-3 border rounded bg-light">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <div class="text-center mt-3">
+                <button type="submit" name="acao" value="entrada" class="btn btn-dark me-2">
+                    Registrar Entrada
+                </button>
+                <button type="submit" name="acao" value="saida" class="btn btn-dark me-2">
+                    Registrar Saída
+                </button>
+                <button type="submit" name="acao" value="ver_horarios" class="btn btn-dark">
+                    Ver Horários
+                </button>
+            </div>
+        </form>
+
+        {% if mensagem %}
+        <div class="alert alert-info mt-4 text-center">{{ mensagem }}</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
